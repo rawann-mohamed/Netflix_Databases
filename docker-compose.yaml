@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: netflix_local
+      POSTGRES_DB: netflix
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  adminer:
+    image: adminer
+    ports: ["127.0.0.1:8080:8080"]
+
+volumes:
+  pgdata:
+  esdata:
