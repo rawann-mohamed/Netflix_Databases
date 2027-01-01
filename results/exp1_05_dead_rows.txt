@@ -1,0 +1,86 @@
+Timing is on.
+ALTER TABLE
+Time: 6.497 ms
+VACUUM
+Time: 562.777 ms
+PREPARE
+Time: 4.537 ms
+=== BEFORE ===
+ table_size | index_size | n_live_tup | n_dead_tup 
+------------+------------+------------+------------
+ 500 MB     | 64 MB      |    2999926 |          0
+(1 row)
+
+Time: 5.495 ms
+UPDATE 1500000
+Time: 8489.613 ms (00:08.490)
+ pg_stat_force_next_flush 
+--------------------------
+ 
+(1 row)
+
+Time: 1.000 ms
+=== AFTER UPDATE ===
+ table_size | index_size | n_live_tup | n_dead_tup 
+------------+------------+------------+------------
+ 753 MB     | 129 MB     |    2999926 |    1500000
+(1 row)
+
+Time: 0.365 ms
+INFO:  vacuuming "netflix.public.policy_violations"
+VACUUM
+Time: 3348.737 ms (00:03.349)
+INFO:  finished vacuuming "netflix.public.policy_violations": index scans: 1
+pages: 0 removed, 96355 remain, 96355 scanned (100.00% of total)
+tuples: 1500000 removed, 3000000 remain, 0 are dead but not yet removable
+removable cutoff: 821, which was 0 XIDs old when operation ended
+new relfrozenxid: 820, which is 7 XIDs ahead of previous value
+frozen: 63995 pages from table (66.42% of total) had 1500040 tuples frozen
+index scan needed: 63995 pages from table (66.42% of total) had 1499998 dead item identifiers removed
+index "policy_violations_pkey": pages: 16453 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+avg read rate: 362.924 MB/s, avg write rate: 384.170 MB/s
+buffer usage: 117659 hits, 155550 misses, 164656 dirtied
+WAL usage: 240740 records, 83208 full page images, 356561272 bytes
+system usage: CPU: user: 0.61 s, system: 0.58 s, elapsed: 3.34 s
+INFO:  vacuuming "netflix.pg_toast.pg_toast_16430"
+INFO:  finished vacuuming "netflix.pg_toast.pg_toast_16430": index scans: 0
+pages: 0 removed, 0 remain, 0 scanned (100.00% of total)
+tuples: 0 removed, 0 remain, 0 are dead but not yet removable
+removable cutoff: 821, which was 0 XIDs old when operation ended
+new relfrozenxid: 821, which is 2 XIDs ahead of previous value
+frozen: 0 pages from table (100.00% of total) had 0 tuples frozen
+index scan not needed: 0 pages from table (100.00% of total) had 0 dead item identifiers removed
+avg read rate: 616.776 MB/s, avg write rate: 0.000 MB/s
+buffer usage: 7 hits, 3 misses, 0 dirtied
+WAL usage: 1 records, 0 full page images, 188 bytes
+system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+ pg_stat_force_next_flush 
+--------------------------
+ 
+(1 row)
+
+Time: 0.132 ms
+=== AFTER VACUUM ===
+ table_size | index_size | n_live_tup | n_dead_tup 
+------------+------------+------------+------------
+ 753 MB     | 129 MB     |    3000000 |          0
+(1 row)
+
+Time: 0.623 ms
+VACUUM
+Time: 3947.631 ms (00:03.948)
+ pg_stat_force_next_flush 
+--------------------------
+ 
+(1 row)
+
+Time: 0.337 ms
+=== AFTER VACUUM FULL ===
+ table_size | index_size | n_live_tup | n_dead_tup 
+------------+------------+------------+------------
+ 503 MB     | 64 MB      |    2999981 |          0
+(1 row)
+
+Time: 0.768 ms
+ALTER TABLE
+Time: 3.762 ms

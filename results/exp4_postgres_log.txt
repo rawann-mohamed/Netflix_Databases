@@ -1,0 +1,19 @@
+postgres-1  | 2027-01-01 01:31:27.383 UTC [27] LOG:  checkpoint complete: wrote 3627 buffers (22.1%); 0 WAL file(s) added, 0 removed, 42 recycled; write=9.816 s, sync=0.133 s, total=10.316 s; sync files=32, longest=0.039 s, average=0.005 s; distance=685171 kB, estimate=685171 kB; lsn=4/2918E3B0, redo lsn=4/1B5153B0
+postgres-1  | 2027-01-01 01:31:27.383 UTC [27] LOG:  checkpoint starting: immediate force wait
+postgres-1  | 2027-01-01 01:31:27.563 UTC [27] LOG:  checkpoint complete: wrote 54 buffers (0.3%); 0 WAL file(s) added, 0 removed, 14 recycled; write=0.008 s, sync=0.029 s, total=0.180 s; sync files=34, longest=0.007 s, average=0.001 s; distance=225764 kB, estimate=639230 kB; lsn=4/2918E480, redo lsn=4/2918E428
+postgres-1  | 
+postgres-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres-1  | 
+postgres-1  | 2027-01-01 01:31:32.818 UTC [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+postgres-1  | 2027-01-01 01:31:32.818 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2027-01-01 01:31:32.818 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2027-01-01 01:31:32.833 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2027-01-01 01:31:32.848 UTC [29] LOG:  database system was interrupted; last known up at 2027-01-01 01:31:27 UTC
+postgres-1  | 2027-01-01 01:31:33.248 UTC [36] FATAL:  the database system is starting up
+postgres-1  | 2027-01-01 01:31:33.699 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+postgres-1  | 2027-01-01 01:31:33.707 UTC [29] LOG:  redo starts at 4/2918E428
+postgres-1  | 2027-01-01 01:31:33.707 UTC [29] LOG:  invalid record length at 4/2918E918: expected at least 24, got 0
+postgres-1  | 2027-01-01 01:31:33.707 UTC [29] LOG:  redo done at 4/2918E8E0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+postgres-1  | 2027-01-01 01:31:33.721 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+postgres-1  | 2027-01-01 01:31:33.776 UTC [27] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.015 s, sync=0.016 s, total=0.062 s; sync files=6, longest=0.008 s, average=0.003 s; distance=1 kB, estimate=1 kB; lsn=4/2918E918, redo lsn=4/2918E918
+postgres-1  | 2027-01-01 01:31:33.785 UTC [1] LOG:  database system is ready to accept connections

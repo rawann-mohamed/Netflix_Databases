@@ -1,0 +1,9 @@
+  step   |  variant   | median_ms |  tbl   |  idx   | total  
+---------+------------+-----------+--------+--------+--------
+ indexes | 0          |      5196 | 500 MB | 64 MB  | 564 MB
+ indexes | 1          |      9683 | 500 MB | 96 MB  | 597 MB
+ indexes | 3          |     22941 | 500 MB | 185 MB | 685 MB
+ keys    | random     |      9620 | 500 MB | 80 MB  | 580 MB
+ keys    | sequential |      5301 | 500 MB | 64 MB  | 564 MB
+(5 rows)
+

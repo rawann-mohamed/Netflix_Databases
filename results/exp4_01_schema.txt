@@ -1,0 +1,16 @@
+ fsync 
+-------
+ on
+(1 row)
+
+ synchronous_commit 
+--------------------
+ on
+(1 row)
+
+DROP TABLE
+NOTICE:  table "crash_remediations" does not exist, skipping
+NOTICE:  table "crash_violations" does not exist, skipping
+CREATE TABLE
+CREATE TABLE
+CHECKPOINT

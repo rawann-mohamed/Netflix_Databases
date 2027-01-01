@@ -1,0 +1,16 @@
+ violation_id | resource_name |     policy_name     |   status   
+--------------+---------------+---------------------+------------
+            1 | cluster-101   | encryption-required | remediated
+(1 row)
+
+ action_id | violation_id |      action       
+-----------+--------------+-------------------
+         1 |            1 | enable encryption
+(1 row)
+
+ transaction_no | violation_found | remediation_found 
+----------------+-----------------+-------------------
+              1 | t               | t
+              2 | f               | f
+(2 rows)
+

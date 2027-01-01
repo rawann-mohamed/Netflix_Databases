@@ -1,0 +1,56 @@
+before drop:
+Cached:          2587924 kB
+after drop:
+Cached:           251284 kB
+Timing is on.
+ shared_buffers 
+----------------
+ 1GB
+(1 row)
+
+Time: 3.670 ms
+SET
+Time: 0.101 ms
+SET
+Time: 0.520 ms
+SET
+Time: 0.075 ms
+SET
+Time: 0.053 ms
+=== COLD RUN ===
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=93323.31..93323.36 rows=4 width=46) (actual time=1017.054..1017.057 rows=4 loops=1)
+   Group Key: severity
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=2672 read=36095
+   I/O Timings: shared read=336.582
+   ->  Index Scan using policy_violations_pkey on policy_violations  (cost=0.43..78345.17 rows=1497814 width=92) (actual time=0.583..521.395 rows=1500000 loops=1)
+         Index Cond: ((violation_id >= 1) AND (violation_id <= 1500000))
+         Buffers: shared hit=2672 read=36095
+         I/O Timings: shared read=336.582
+ Planning:
+   Buffers: shared hit=104 read=32 dirtied=2
+   I/O Timings: shared read=4.884
+ Planning Time: 6.764 ms
+ Execution Time: 1017.342 ms
+(14 rows)
+
+Time: 1038.557 ms (00:01.039)
+=== WARM RUN ===
+                                                                            QUERY PLAN                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=93323.31..93323.36 rows=4 width=46) (actual time=630.930..630.933 rows=4 loops=1)
+   Group Key: severity
+   Batches: 1  Memory Usage: 24kB
+   Buffers: shared hit=38764
+   ->  Index Scan using policy_violations_pkey on policy_violations  (cost=0.43..78345.17 rows=1497814 width=92) (actual time=0.011..168.519 rows=1500000 loops=1)
+         Index Cond: ((violation_id >= 1) AND (violation_id <= 1500000))
+         Buffers: shared hit=38764
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.098 ms
+ Execution Time: 630.957 ms
+(11 rows)
+
+Time: 631.630 ms

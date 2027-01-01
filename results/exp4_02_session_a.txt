@@ -1,0 +1,19 @@
+BEGIN
+INSERT 0 1
+INSERT 0 1
+COMMIT
+ violation_id | resource_name |     policy_name     |   status   
+--------------+---------------+---------------------+------------
+            1 | cluster-101   | encryption-required | remediated
+(1 row)
+
+ pid | state  |          xact_start           | backend_xid 
+-----+--------+-------------------------------+-------------
+  69 | active | 2027-01-01 01:31:27.956762+00 |         826
+(1 row)
+
+ pg_current_wal_flush_lsn 
+--------------------------
+ 4/2918E8E0
+(1 row)
+

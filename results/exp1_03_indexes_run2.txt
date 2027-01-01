@@ -1,0 +1,51 @@
+Timing is on.
+DROP INDEX
+Time: 0.347 ms
+NOTICE:  index "pv_policy_idx" does not exist, skipping
+NOTICE:  index "pv_detected_idx" does not exist, skipping
+NOTICE:  index "pv_resource_idx" does not exist, skipping
+TRUNCATE TABLE
+Time: 72.778 ms
+CHECKPOINT
+Time: 571.072 ms
+Time: 0.331 ms
+INSERT 0 3000000
+Time: 4735.196 ms (00:04.735)
+INSERT 0 1
+Time: 4.544 ms
+TRUNCATE TABLE
+Time: 69.340 ms
+CREATE INDEX
+Time: 6.141 ms
+CHECKPOINT
+Time: 471.809 ms
+Time: 0.140 ms
+INSERT 0 3000000
+Time: 9124.640 ms (00:09.125)
+INSERT 0 1
+Time: 4.733 ms
+TRUNCATE TABLE
+Time: 1066.232 ms (00:01.066)
+CREATE INDEX
+Time: 6.190 ms
+CREATE INDEX
+Time: 4.221 ms
+CHECKPOINT
+Time: 591.437 ms
+Time: 0.253 ms
+INSERT 0 3000000
+Time: 22244.411 ms (00:22.244)
+INSERT 0 1
+Time: 4.047 ms
+ secondary_indexes | runs | median_ms | total_size 
+-------------------+------+-----------+------------
+ 0                 |    2 |      4966 | 564 MB
+ 1                 |    2 |      9404 | 597 MB
+ 3                 |    2 |     22593 | 685 MB
+(3 rows)
+
+Time: 1.184 ms
+DROP INDEX
+Time: 23.831 ms
+VACUUM
+Time: 657.156 ms

@@ -1,0 +1,30 @@
+Timing is on.
+NOTICE:  table "policy_violations" does not exist, skipping
+NOTICE:  table "policy_violations_random" does not exist, skipping
+DROP TABLE
+Time: 0.218 ms
+CREATE TABLE
+Time: 19.125 ms
+CREATE TABLE
+Time: 5.423 ms
+CHECKPOINT
+Time: 747.836 ms
+Time: 0.225 ms
+INSERT 0 3000000
+Time: 4890.642 ms (00:04.891)
+INSERT 0 1
+Time: 12.124 ms
+CHECKPOINT
+Time: 730.008 ms
+Time: 0.150 ms
+INSERT 0 3000000
+Time: 9619.559 ms (00:09.620)
+INSERT 0 1
+Time: 6.727 ms
+  variant   | runs | median_ms | table_size | index_size 
+------------+------+-----------+------------+------------
+ sequential |    1 |      4899 | 500 MB     | 64 MB
+ random     |    1 |      9620 | 500 MB     | 80 MB
+(2 rows)
+
+Time: 11.247 ms

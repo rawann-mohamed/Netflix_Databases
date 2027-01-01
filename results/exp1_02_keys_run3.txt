@@ -1,0 +1,28 @@
+Timing is on.
+DROP TABLE
+Time: 142.233 ms
+CREATE TABLE
+Time: 7.428 ms
+CREATE TABLE
+Time: 4.601 ms
+CHECKPOINT
+Time: 516.205 ms
+Time: 0.272 ms
+INSERT 0 3000000
+Time: 5299.713 ms (00:05.300)
+INSERT 0 1
+Time: 5.002 ms
+CHECKPOINT
+Time: 890.991 ms
+Time: 0.150 ms
+INSERT 0 3000000
+Time: 9476.859 ms (00:09.477)
+INSERT 0 1
+Time: 4.461 ms
+  variant   | runs | median_ms | table_size | index_size 
+------------+------+-----------+------------+------------
+ sequential |    3 |      5301 | 500 MB     | 64 MB
+ random     |    3 |      9620 | 500 MB     | 80 MB
+(2 rows)
+
+Time: 0.951 ms
